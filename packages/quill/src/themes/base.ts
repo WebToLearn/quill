@@ -7,6 +7,7 @@ import ColorPicker from '../ui/color-picker.js';
 import IconPicker from '../ui/icon-picker.js';
 import Picker from '../ui/picker.js';
 import Tooltip from '../ui/tooltip.js';
+import { escapeHtml } from '../core/utils/sanitizeHtml.js';
 import type { Range } from '../core/selection.js';
 import type Clipboard from '../modules/clipboard.js';
 import type History from '../modules/history.js';
@@ -120,17 +121,17 @@ class BaseTheme extends Theme {
         if (icons[name] == null) return;
         if (name === 'direction') {
           // @ts-expect-error
-          button.innerHTML = icons[name][''] + icons[name].rtl;
+          button.innerHTML = escapeHtml(icons[name][''] + icons[name].rtl);
         } else if (typeof icons[name] === 'string') {
           // @ts-expect-error
-          button.innerHTML = icons[name];
+          button.innerHTML = escapeHtml(icons[name]);
         } else {
           // @ts-expect-error
           const value = button.value || '';
           // @ts-expect-error
           if (value != null && icons[name][value]) {
             // @ts-expect-error
-            button.innerHTML = icons[name][value];
+            button.innerHTML = escapeHtml(icons[name][value]);
           }
         }
       });
