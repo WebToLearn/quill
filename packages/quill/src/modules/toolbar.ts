@@ -3,6 +3,7 @@ import { EmbedBlot, Scope } from 'parchment';
 import Quill from '../core/quill.js';
 import logger from '../core/logger.js';
 import Module from '../core/module.js';
+import { escapeHtml } from '../core/utils/sanitizeHtml.js';
 import type { Range } from '../core/selection.js';
 
 const debug = logger('quill:toolbar');
@@ -191,7 +192,9 @@ function addButton(container: HTMLElement, format: string, value?: string) {
   input.setAttribute('aria-pressed', 'false');
   if (value != null) {
     input.value = value;
-    input.setAttribute('aria-label', `${format}: ${value}`);
+    // Escape value to prevent XSS in aria-label attribute
+    const safeValue = typeof value === 'string' ? escapeHtml(value) : String(value);
+    input.setAttribute('aria-label', `${format}: ${safeValue}`);
   } else {
     input.setAttribute('aria-label', format);
   }
