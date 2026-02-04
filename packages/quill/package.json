@@ -76,6 +76,7 @@
   ],
   "scripts": {
     "build": "./scripts/build production",
+    "prepare": "npm run build",
     "lint": "run-s lint:*",
     "lint:eslint": "eslint .",
     "lint:tsc": "tsc --noEmit --skipLibCheck",
