@@ -69,7 +69,8 @@ class SnowTooltip extends BaseTooltip {
             // @ts-expect-error Fix me later
             this.preview.textContent = preview;
             // @ts-expect-error Fix me later
-            this.preview.setAttribute('href', preview);
+            // Sanitize URL to prevent javascript: protocol and XSS
+            this.preview.setAttribute('href', sanitizeUrl(preview));
             this.show();
             const bounds = this.quill.getBounds(this.linkRange);
             if (bounds != null) {
@@ -147,5 +148,18 @@ SnowTheme.DEFAULTS = merge({}, BaseTheme.DEFAULTS, {
     },
   },
 } satisfies ThemeOptions);
+
+// Helper function to sanitize URLs and prevent XSS
+function sanitizeUrl(url: string): string {
+  // Only allow http:// and https:// protocols
+  if (!url.match(/^https?:\/\//i)) {
+    return 'about:blank';
+  }
+  // Check for dangerous protocols that might be encoded
+  if (url.match(/^(javascript|data|vbscript|file):/i)) {
+    return 'about:blank';
+  }
+  return url;
+}
 
 export default SnowTheme;

@@ -1,4 +1,5 @@
 import Picker from './picker.js';
+import { escapeHtml } from '../core/utils/sanitizeHtml.js';
 
 class IconPicker extends Picker {
   defaultItem: HTMLElement | null;
@@ -8,7 +9,8 @@ class IconPicker extends Picker {
     this.container.classList.add('ql-icon-picker');
     Array.from(this.container.querySelectorAll('.ql-picker-item')).forEach(
       (item) => {
-        item.innerHTML = icons[item.getAttribute('data-value') || ''];
+        const iconHtml = icons[item.getAttribute('data-value') || ''] || '';
+        item.innerHTML = escapeHtml(iconHtml);
       },
     );
     this.defaultItem = this.container.querySelector('.ql-selected');
@@ -19,8 +21,9 @@ class IconPicker extends Picker {
     super.selectItem(target, trigger);
     const item = target || this.defaultItem;
     if (item != null) {
-      if (this.label.innerHTML === item.innerHTML) return;
-      this.label.innerHTML = item.innerHTML;
+      const itemHtml = item.innerHTML;
+      if (this.label.innerHTML === itemHtml) return;
+      this.label.innerHTML = escapeHtml(itemHtml);
     }
   }
 }

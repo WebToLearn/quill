@@ -1,4 +1,5 @@
 import DropdownIcon from '../assets/icons/dropdown.svg';
+import { escapeHtml } from '../core/utils/sanitizeHtml.js';
 
 let optionsCounter = 0;
 
@@ -122,7 +123,12 @@ class Picker {
 
   buildPicker() {
     Array.from(this.select.attributes).forEach((item) => {
-      this.container.setAttribute(item.name, item.value);
+      // Only allow safe attribute names to prevent attribute injection
+      const safeName = item.name.toLowerCase();
+      const safeAttributes = ['id', 'class', 'data-id', 'aria-label', 'role'];
+      if (safeAttributes.includes(safeName)) {
+        this.container.setAttribute(item.name, item.value);
+      }
     });
     this.container.classList.add('ql-picker');
     this.label = this.buildLabel();
